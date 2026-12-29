@@ -1,0 +1,17 @@
+{
+  "name": "Dear 2027 \u00b7 Vision Scrapbook",
+  "short_name": "Dear 2027",
+  "description": "An interactive scrapbook for your 2027 vision board.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7eeee",
+  "theme_color": "#f5e7e8",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5e7e8">
+  <meta name="description" content="A personal, interactive scrapbook for the life you're building in 2027.">
+  <meta property="og:title" content="Dear 2027 · A Year of Becoming">
+  <meta property="og:description" content="Five chapters, one unfolding story. A personal 2027 vision scrapbook.">
+  <meta property="og:image" content="assets/cover-2027.png">
+  <title>Dear 2027 · A vision scrapbook</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="paper-grain"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Dear 2027 home"><span class="brand-mark">✳</span><span>dear <b>2027</b></span></a>
+    <div class="top-actions">
+      <span class="saved-note" id="savedNote">Your little corner of possibility</span>
+      <button class="icon-button" id="addPhotoTop" title="Add a photo" aria-label="Add a photo">＋</button>
+      <button class="menu-button" id="menuButton" aria-label="Open chapters">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="tiny-star">✦</span> A scrapbook for the year I'm becoming</p>
+        <h1>Make room for<br><em>the life you want.</em></h1>
+        <p class="hero-sub">A little vision, a lot of intention, and a year full of becoming.</p>
+        <div class="hero-meta">
+          <span class="meta-pill">✿ 2027 vision board</span>
+          <span class="meta-line">five chapters · one unfolding story</span>
+        </div>
+        <a href="#chapters" class="jump-link">Wander through my year <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="Scrapbook collage">
+        <div class="sunburst">✳</div>
+        <div class="hero-polaroid hero-polaroid-one">
+          <img src="assets/career-office.webp" alt="Glass office building surrounded by trees">
+          <span>the life I'm working for</span>
+        </div>
+        <div class="hero-polaroid hero-polaroid-two">
+          <img src="assets/journaling.webp" alt="Warm journal and coffee desk">
+          <span>little moments, big meaning</span>
+        </div>
+        <div class="tape tape-hero"></div>
+        <div class="scribble">slowly, surely<br>and wholeheartedly ♡</div>
+      </div>
+      <div class="hero-bottom-note">COLLECT MOMENTS · BUILD A LIFE · KEEP GOING</div>
+    </section>
+
+    <section class="intro-strip">
+      <span class="intro-flower">✿</span>
+      <p>Not a checklist for perfection. A reminder of what matters, and what I'm choosing to move toward.</p>
+      <span class="intro-flower">✿</span>
+    </section>
+
+    <section class="chapters-section" id="chapters">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE YEAR, IN FIVE LITTLE CHAPTERS</p><h2>Pieces of my <em>next chapter.</em></h2></div>
+        <p class="section-side-note">Tap a chapter, move the pieces,<br>make this board yours.</p>
+      </div>
+      <nav class="chapter-tabs" id="chapterTabs" aria-label="Vision board chapters"></nav>
+      <div class="chapter-heading" id="chapterHeading"></div>
+      <div class="board-toolbar">
+        <span id="photoCount">A collection of things I'm calling in</span>
+        <div class="toolbar-actions">
+          <button class="soft-button" id="addPhoto">＋ Add a photo</button>
+          <button class="soft-button" id="resetLayout" title="Reset card positions">↺ Reset layout</button>
+        </div>
+      </div>
+      <div class="scrapbook-board" id="scrapbookBoard" aria-live="polite"></div>
+      <div class="chapter-footer">
+        <span>✦</span><p id="chapterFooterText">Small steps count. Especially the quiet ones.</p><span>✦</span>
+      </div>
+    </section>
+
+    <section class="affirmation">
+      <div class="affirmation-inner">
+        <span class="quote-mark">“</span>
+        <p>I am allowed to build a life that feels<br><em>as good as it looks.</em></p>
+        <span class="quote-byline">a note to my future self</span>
+        <div class="affirmation-flower">✿</div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <p class="eyebrow">A PROMISE TO MYSELF</p>
+      <h2>Keep showing up.<br><em>The rest will grow.</em></h2>
+      <p>Save the dream. Do the work. Leave space for joy.</p>
+      <button class="primary-button" id="downloadBoard">↓ Save my scrapbook details</button>
+    </section>
+  </main>
+
+  <footer><span>made with intention ♡</span><span>DEAR 2027 · A WORK IN PROGRESS</span></footer>
+
+  <input type="file" id="photoInput" accept="image/*" multiple hidden>
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close image">×</button>
+    <button class="lightbox-arrow prev" id="lightboxPrev" aria-label="Previous image">‹</button>
+    <figure><img id="lightboxImage" alt=""><figcaption id="lightboxCaption"></figcaption></figure>
+    <button class="lightbox-arrow next" id="lightboxNext" aria-label="Next image">›</button>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
